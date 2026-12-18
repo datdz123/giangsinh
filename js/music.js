@@ -42,13 +42,16 @@ const music = (() => {
       ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
       ctx.resume();
       master = ctx.createGain(); master.gain.value = 0.22; master.connect(ctx.destination);
-      playing = true;
+      $('.js-music').setAttribute('aria-pressed', 'true')
+      playing = true
       schedule(ctx.currentTime + 0.15);
       $("#musicBtn").classList.add("playing");
     },
     stop() {
       if (!playing) return;
-      playing = false; clearTimeout(timer);
+      $('.js-music').setAttribute('aria-pressed', 'false')
+      playing = false
+      clearTimeout(timer)
       const m = master;
       m.gain.setTargetAtTime(0, ctx.currentTime, 0.08);
       setTimeout(() => m.disconnect(), 600);
@@ -56,5 +59,9 @@ const music = (() => {
     }
   };
 })();
-$("#musicBtn").addEventListener("click", () => (music.playing ? music.stop() : music.start()));
+$('.js-music')?.addEventListener('click', (event) => {
+  event.currentTarget.dataset.touched = 'true'
+  if (music.playing) music.stop()
+  else music.start()
+})
 

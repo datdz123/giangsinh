@@ -1,34 +1,36 @@
-/* ---------- Đếm ngược tới giờ mở thư ---------- */
-(() => {
-  const box = $("#countdown");
-  const lockedHTML = box.innerHTML;
-  const pad = (n) => String(n).padStart(2, "0");
-  let mode = "";
+;(() => {
+  const box = $('.js-countdown')
+  const eyebrow = $('.js-eyebrow')
+  const appointment = $('.js-appointment')
+  if (!box || !eyebrow || !appointment) return
 
-  $("#eyebrow").textContent = "✦ Giáng Sinh " + new Date(Lock.target).getFullYear() + " ✦";
+  const pad = (value) => String(Math.floor(value)).padStart(2, '0')
+  const introLabel = $('.js-intro-label')
+  appointment.dateTime = CONFIG.unlockAt
+  appointment.textContent = `${Lock.label} · giờ Việt Nam`
 
-  function tick() {
-    if (Lock.isOpen()) {
-      if (mode !== "open") {
-        mode = "open";
-        box.innerHTML = '<p class="xmas-today">🎄 Đến giờ rồi — Giáng Sinh an lành nhé! 🎄</p>';
-        $("#eyebrow").textContent = "✦ Đêm Giáng Sinh ✦";
-      }
-      return;
+  let previousOpen
+
+  function updateCountdown () {
+    const open = Lock.isOpen()
+    if (open !== previousOpen) {
+      box.hidden = open
+      previousOpen = open
+      eyebrow.textContent = open ? '✦ Giáng Sinh ✦' : '✦ Một lời hẹn Giáng Sinh ✦'
+      if (introLabel) introLabel.textContent = open ? 'Mở thiệp' : 'Xem lời hẹn'
     }
-    if (mode !== "locked") { mode = "locked"; box.innerHTML = lockedHTML; }
-    const diff = Math.max(0, Lock.target - Lock.now());
-    $("#cdD").textContent = pad(Math.floor(diff / 864e5));
-    $("#cdH").textContent = pad(Math.floor(diff / 36e5) % 24);
-    $("#cdM").textContent = pad(Math.floor(diff / 6e4) % 60);
-    $("#cdS").textContent = pad(Math.floor(diff / 1e3) % 60);
-    const pct = Math.round(Lock.progress() * 100);
-    $("#cdBar").style.width = pct + "%";
-    $("#cdNote").textContent = "Ông già Noel đang đóng dấu lá thư… " + pct + "%";
-    document.querySelectorAll("#countdown [data-field]").forEach((el) => {
-      el.textContent = CONFIG[el.dataset.field] ?? "";
-    });
+    if (open) return
+
+    const seconds = Math.max(0, Math.ceil((Lock.target - Lock.now()) / 1000))
+    $('.js-cdD').textContent = pad(seconds / 86400)
+    $('.js-cdH').textContent = pad(seconds / 3600 % 24)
+    $('.js-cdM').textContent = pad(seconds / 60 % 60)
+    $('.js-cdS').textContent = pad(seconds % 60)
+
+    const percent = Math.round(Lock.progress() * 100)
+    $('.js-cdBar').style.width = `${percent}%`
   }
-  tick();
-  setInterval(tick, 250);
-})();
+
+  updateCountdown()
+  setInterval(updateCountdown, 250)
+})()

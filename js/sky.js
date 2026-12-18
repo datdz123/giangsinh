@@ -70,9 +70,12 @@
       ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
     }
     ctx.globalAlpha = 1;
-    requestAnimationFrame(frame);
+    if (!reduceMotion) requestAnimationFrame(frame)
   }
-  window.addEventListener("resize", resize);
+  window.addEventListener('resize', () => {
+    resize()
+    if (reduceMotion) requestAnimationFrame(frame)
+  })
   resize();
   requestAnimationFrame(frame);
 })();

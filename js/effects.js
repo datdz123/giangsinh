@@ -1,6 +1,7 @@
 /* ---------- Particles ---------- */
 const HEART_COLORS = ["#ff4d6d", "#ff8fa3", "#ffd36e", "#ffffff", "#ff6b88", "#c8324a"];
 function burst(x, y, count = 14, type = "heart", spread = 160) {
+  if (reduceMotion) return
   for (let i = 0; i < count; i++) {
     const el = document.createElement("span");
     el.className = "particle";

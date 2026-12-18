@@ -1,139 +1,66 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#0b1026" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#03272a">
 <title>Merry Christmas ❤</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@500;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Be+Vietnam+Pro:wght@300;400;600&display=swap&subset=vietnamese" rel="stylesheet" />
-<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <canvas id="sky" aria-hidden="true"></canvas>
-  <div class="aurora" aria-hidden="true"><i></i><i></i></div>
-  <div class="moon" aria-hidden="true"></div>
-
-  <!-- Ông già Noel & tuần lộc -->
-  <svg class="sleigh" viewBox="0 0 200 80" aria-hidden="true">
-    <g fill="#ffe7a8" stroke="none">
-      <path d="M12 38 q6-10 14-6 l4 -6 l3 6 q8 0 8 8 l-6 3 -4 10 -3 -8 -8 2 -4 8 -3 -10z" />
-      <path d="M14 33 l-6 -8 m6 8 l1 -9 m2 9 l5 -8" stroke="#ffe7a8" stroke-width="1.6" fill="none" />
-      <path d="M62 40 q6-10 14-6 l4 -6 l3 6 q8 0 8 8 l-6 3 -4 10 -3 -8 -8 2 -4 8 -3 -10z" />
-      <path d="M64 35 l-6 -8 m6 8 l1 -9 m2 9 l5 -8" stroke="#ffe7a8" stroke-width="1.6" fill="none" />
-    </g>
-    <circle cx="8" cy="40" r="2.4" fill="#ff5d73" />
-    <path d="M40 40 Q 70 36 100 44 M92 44 Q 100 40 108 44" stroke="#ffe7a8" stroke-width="1.2" fill="none" />
-    <path d="M100 46 h58 q10 0 12 -10 l-10 4 h-8 q-4 18 -22 18 h-30z" fill="#c8324a" />
-    <path d="M96 62 q30 6 76 0" stroke="#f3c969" stroke-width="2.4" fill="none" stroke-linecap="round" />
-    <circle cx="138" cy="32" r="8" fill="#fdf0d8" />
-    <path d="M128 32 q10 -18 20 0 z" fill="#c8324a" />
-    <circle cx="148" cy="26" r="2.6" fill="#fff" />
-    <rect x="128" y="36" width="20" height="9" rx="4" fill="#fff" opacity=".9" />
-    <rect x="118" y="38" width="26" height="12" rx="4" fill="#c8324a" />
-  </svg>
-
-  <!-- Snowy landscape -->
-  <svg class="landscape" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#7f8bc4" /><stop offset="1" stop-color="#4b5590" />
-      </linearGradient>
-      <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#eef2ff" /><stop offset="1" stop-color="#aab6e0" />
-      </linearGradient>
-      <radialGradient id="winGlow"><stop offset="0" stop-color="#ffd36e" stop-opacity=".8" /><stop offset="1" stop-color="#ffd36e" stop-opacity="0" /></radialGradient>
-      <symbol id="pine" viewBox="0 0 60 120">
-        <rect x="26" y="100" width="8" height="20" fill="#3b2a22" />
-        <polygon points="30,0 52,42 8,42" />
-        <polygon points="30,24 56,72 4,72" />
-        <polygon points="30,52 60,104 0,104" />
-      </symbol>
-    </defs>
-
-    <path d="M0 190 Q 200 120 430 170 T 900 150 T 1440 140 V320 H0Z" fill="url(#hillFar)" />
-    <g fill="#1c3354" opacity=".9">
-      <use href="#pine" x="120" y="120" width="40" height="80" />
-      <use href="#pine" x="170" y="132" width="30" height="60" />
-      <use href="#pine" x="1180" y="88" width="44" height="88" />
-      <use href="#pine" x="1236" y="102" width="32" height="64" />
-      <use href="#pine" x="760" y="104" width="36" height="72" />
-    </g>
-
-    <path d="M0 260 Q 300 200 640 250 T 1440 225 V320 H0Z" fill="url(#hillNear)" />
-
-    <!-- Decorated tree left-center -->
-    <g fill="#174d3a">
-      <use href="#pine" x="330" y="96" width="90" height="180" />
-    </g>
-    <g>
-      <circle class="light" cx="368" cy="140" r="3.5" fill="#ff5d73" style="animation-delay:.1s" />
-      <circle class="light" cx="384" cy="152" r="3.5" fill="#ffd36e" style="animation-delay:.5s" />
-      <circle class="light" cx="358" cy="170" r="3.5" fill="#7fd1ff" style="animation-delay:.9s" />
-      <circle class="light" cx="392" cy="182" r="3.5" fill="#ff5d73" style="animation-delay:.3s" />
-      <circle class="light" cx="372" cy="196" r="3.5" fill="#b9ff9e" style="animation-delay:1.1s" />
-      <circle class="light" cx="350" cy="214" r="3.5" fill="#ffd36e" style="animation-delay:.7s" />
-      <circle class="light" cx="400" cy="222" r="3.5" fill="#7fd1ff" style="animation-delay:.2s" />
-      <circle class="light" cx="376" cy="236" r="3.5" fill="#ff5d73" style="animation-delay:1.3s" />
-      <circle class="light" cx="344" cy="246" r="3.5" fill="#b9ff9e" style="animation-delay:.4s" />
-      <circle class="light" cx="408" cy="250" r="3.5" fill="#ffd36e" style="animation-delay:.8s" />
-      <path d="M375 92 l3.5 7.5 8 .8 -6 5.4 1.8 8 -7.3 -4.2 -7.3 4.2 1.8 -8 -6 -5.4 8 -.8z" fill="#ffd36e" class="light" style="animation-duration:2.4s" />
-    </g>
-
-    <!-- Cottage -->
-    <g transform="translate(1010 168)">
-      <circle cx="40" cy="58" r="60" fill="url(#winGlow)" class="window" />
-      <rect x="6" y="40" width="70" height="50" fill="#5a3a2c" />
-      <polygon points="0,44 41,8 82,44" fill="#eef2ff" />
-      <rect x="56" y="14" width="10" height="20" fill="#4a2f25" />
-      <rect class="window" x="16" y="54" width="18" height="16" rx="2" fill="#ffd36e" />
-      <rect x="48" y="60" width="16" height="30" rx="2" fill="#3b2a22" />
-    </g>
-    <g fill="#0f3b2e">
-      <use href="#pine" x="940" y="150" width="56" height="112" />
-      <use href="#pine" x="1110" y="160" width="46" height="92" />
-      <use href="#pine" x="40" y="176" width="50" height="100" />
-      <use href="#pine" x="1350" y="150" width="56" height="112" />
-      <use href="#pine" x="610" y="196" width="40" height="80" />
-    </g>
-  </svg>
-
-  <button class="music-btn" id="musicBtn" aria-label="Bật / tắt nhạc" title="Nhạc">
+  <canvas class="sky" id="sky" aria-hidden="true"></canvas>
+  <button class="music-btn js-music" id="musicBtn" aria-pressed="false" aria-label="Nhạc Giáng Sinh" title="Nhạc">
+    <svg class="music-btn__note" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M8 5L20 2V16A3.5 3 0 1 1 18 13.3V7L10 9V18A3.5 3 0 1 1 8 15.3Z"></path>
+    </svg>
     <span class="bars"><i></i><i></i><i></i><i></i></span>
   </button>
 
   <!-- Intro gift -->
   <div class="intro" id="intro">
-    <div class="intro-inner">
-      <p class="intro-kicker">Ho ho ho ✦</p>
-      <h2>Có một món quà nhỏ<br />dành cho <span data-field="to"></span></h2>
-      <button class="gift" id="gift" aria-label="Mở hộp quà">
-        <span class="gift-glow"></span>
-        <span class="gift-lid"><span class="bow"><span></span><span></span></span></span>
-        <span class="gift-box"></span>
+    <div class="intro__content">
+      <div class="intro__ornament" aria-hidden="true">
+        <svg width="36" height="36" viewBox="-18 -18 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3">
+          <path id="crystal" d="M0 -17V17M-4 -13L0 -9L4 -13M-4 13L0 9L4 13"></path>
+          <use href="#crystal" transform="rotate(60)"></use>
+          <use href="#crystal" transform="rotate(120)"></use>
+        </svg>
+      </div>
+      <h2 class="intro__title" lang="en">Merry Christmas</h2>
+      <p class="intro__message">Gửi <span data-field="to"></span>, <span data-field="subtitle"></span></p>
+      <button class="gift js-gift" id="gift" type="button">
+        <span class="gift__art" aria-hidden="true">
+          <img class="gift__image" src="img/gift.webp" width="720" height="720" alt="">
+          <i class="gift__star">&#10022;</i>
+          <i class="gift__star gift__star--right">&#10022;</i>
+        </span>
+        <span class="gift__label">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 8H22V12H2ZM4 12V21H20V12M12 8V21M12 8C11 1 5 1 5 5Q5 8 12 8C13 1 19 1 19 5Q19 8 12 8Z"></path>
+          </svg>
+          <span class="js-intro-label">Mở thiệp</span>
+        </span>
       </button>
-      <p class="intro-hint">Chạm vào hộp quà để mở ✨</p>
     </div>
   </div>
 
-  <!-- Main stage -->
-  <main class="stage" id="stage">
-    <p class="eyebrow reveal" id="eyebrow">✦ Giáng Sinh ✦</p>
-    <h1 class="title reveal">Merry Christmas</h1>
-    <p class="subtitle reveal">Gửi <b data-field="to"></b> — <span data-field="subtitle"></span></p>
+  <main class="stage js-stage" id="stage" inert>
+    <p class="eyebrow reveal js-eyebrow" id="eyebrow">✦ Giáng Sinh ✦</p>
+    <h1 class="title reveal">Thư gửi em</h1>
 
-    <div class="countdown reveal" id="countdown" aria-live="polite">
+    <div class="countdown reveal js-countdown" id="countdown" role="timer">
       <span class="countdown-label">Còn</span>
       <div class="chips">
-        <div class="chip"><strong id="cdD">00</strong><span>ngày</span></div>
-        <div class="chip"><strong id="cdH">00</strong><span>giờ</span></div>
-        <div class="chip"><strong id="cdM">00</strong><span>phút</span></div>
-        <div class="chip"><strong id="cdS">00</strong><span>giây</span></div>
+        <div class="chip"><strong class="js-cdD" id="cdD">00</strong><span>ngày</span></div>
+        <div class="chip"><strong class="js-cdH" id="cdH">00</strong><span>giờ</span></div>
+        <div class="chip"><strong class="js-cdM" id="cdM">00</strong><span>phút</span></div>
+        <div class="chip"><strong class="js-cdS" id="cdS">00</strong><span>giây</span></div>
       </div>
-      <span class="countdown-label">nữa là đến Giáng Sinh 🎄 — thư mở lúc <b data-field="unlockLabel"></b></span>
-      <div class="progress" aria-hidden="true"><i id="cdBar"></i></div>
-      <span class="countdown-note" id="cdNote"></span>
+      <span class="countdown-label">nữa là đến giờ mở thư và quà</span>
+      <time class="countdown__appointment js-appointment"></time>
+      <div class="progress" aria-hidden="true"><i class="js-cdBar" id="cdBar"></i></div>
+      <p class="countdown-note">Anh có một điều muốn nói và một món quà muốn gửi em.</p>
     </div>
 
     <div class="envelope-wrap reveal">
@@ -144,7 +71,7 @@
           <span class="mini-lines"><i></i><i></i><i></i></span>
         </span>
         <span class="env-pocket"><span></span></span>
-        <span class="env-to">To: <span data-field="to"></span> ♥</span>
+        <span class="env-to">Gửi <span data-field="to"></span> ♥</span>
         <span class="env-flap"><span></span></span>
         <span class="env-seal">
           <svg class="ico-heart" viewBox="0 0 24 24" fill="#8f1a2f"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2.3 4.5 6 4.5c2.1 0 3.4 1.2 4 2.3.6-1.1 1.9-2.3 4-2.3 3.7 0 5.6 3.9 4 7.2C19.5 16.4 12 21 12 21z"/></svg>
@@ -152,8 +79,8 @@
         </span>
         <span class="env-badge">1</span>
       </button>
-      <p class="hint" id="hint">Chạm vào lá thư để mở 💌</p>
-      <button class="ring-replay" id="ringReplay" hidden>💄 Xem lại món quà thứ hai</button>
+      <p class="hint" id="hint">Chạm vào phong thư để đọc</p>
+      <button class="ring-replay js-replay" id="ringReplay" hidden>Xem lại món quà</button>
     </div>
   </main>
 
@@ -172,7 +99,7 @@
       </svg>
 
       <p class="letter-date" id="letterDate"></p>
-      <h2 class="letter-greet" id="letterGreet">Gửi <span data-field="to"></span>,</h2>
+      <h2 class="letter-greet" id="letterGreet" data-field="letterGreeting"></h2>
       <div class="letter-body" id="letterBody"></div>
       <p class="skip-tip">Chạm vào thư để đọc nhanh</p>
       <div class="letter-sign">
@@ -180,102 +107,42 @@
         <strong data-field="from"></strong>
       </div>
       <div class="letter-actions">
-        <button class="hug-btn" id="hugBtn">Nhận một cái ôm 🤗</button>
-        <button class="gift2-btn" id="giftBtn">Còn một món quà nữa 🎁</button>
+        <button class="hug-btn" id="hugBtn">Ôm anh một cái ♥</button>
+        <button class="gift2-btn js-open-gift" id="giftBtn">Mở món quà của anh</button>
       </div>
     </article>
   </div>
 
-  <!-- Món quà thứ hai: nhẫn khắc tên -->
-  <div class="modal" id="ringModal" role="dialog" aria-modal="true" aria-labelledby="ringTitle" hidden>
-    <div class="modal-backdrop" id="ringBackdrop"></div>
-    <div class="ring-card" id="ringCard">
-      <button class="close-btn ring-close" id="ringClose" aria-label="Đóng">×</button>
-      <p class="ring-kicker">✦ Món quà thứ hai ✦</p>
-      <h2 class="ring-title" id="ringTitle"></h2>
-
-      <div class="ring-stage">
-        <div class="bag" id="bag" role="button" tabindex="0" aria-label="Mở túi quà">
-          <div class="bag-tissue"><i></i><i></i><i></i></div>
-          <div class="bag-handle"></div>
-          <div class="bag-body"><div class="bag-panel"><span id="bagMark"></span></div></div>
-        </div>
-        <div class="cushion" id="ringbox" role="button" tabindex="0" aria-label="Hộp phấn cushion">
-        <div class="cu-glow"></div>
-        <div class="cu-group">
-          <div class="cu-shadow"></div>
-          <div class="cu-base"><div class="cu-ring"><div class="cu-pad"><span>♥</span></div></div></div>
-          <div class="cu-lid">
-            <div class="cu-face cu-front">
-              <svg class="cu-svg" viewBox="0 0 200 200" aria-hidden="true">
-                <defs>
-                  <radialGradient id="pinkPearl" cx=".35" cy=".25" r=".95">
-                    <stop offset="0" stop-color="#fffafa" /><stop offset=".45" stop-color="#f9dde1" /><stop offset="1" stop-color="#e8b0bb" />
-                  </radialGradient>
-                  <linearGradient id="gPlate" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#fff6cf" /><stop offset=".45" stop-color="#e6b956" /><stop offset="1" stop-color="#a9751c" />
-                  </linearGradient>
-                  <linearGradient id="gBeam" x1="0" y1="1" x2="0" y2="0">
-                    <stop offset="0" stop-color="#fff6cf" stop-opacity=".95" /><stop offset="1" stop-color="#ffd36e" stop-opacity="0" />
-                  </linearGradient>
-                  <linearGradient id="gShine" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0" stop-color="#fff" stop-opacity="0" /><stop offset=".5" stop-color="#fff" stop-opacity=".8" /><stop offset="1" stop-color="#fff" stop-opacity="0" />
-                  </linearGradient>
-                  <radialGradient id="gLaser">
-                    <stop offset="0" stop-color="#fffbe0" /><stop offset=".35" stop-color="#ffd36e" stop-opacity=".85" /><stop offset="1" stop-color="#ff9a3c" stop-opacity="0" />
-                  </radialGradient>
-                  <clipPath id="lidShape"><circle cx="100" cy="100" r="100" /></clipPath>
-                  <clipPath id="padShape"><circle cx="100" cy="100" r="90" /></clipPath>
-                  <clipPath id="engClip"><rect id="engRect" x="40" y="74" width="0" height="52" /></clipPath>
-                </defs>
-                <!-- mặt nệm hồng ngọc trai -->
-                <circle cx="100" cy="100" r="92" fill="url(#pinkPearl)" />
-                <g clip-path="url(#padShape)" fill="none" stroke-linejoin="round">
-                  <g stroke="#c58795" stroke-opacity=".38" stroke-width="2.2">
-                    <path d="M-10,8 L100,46 L210,8" /><path d="M-10,38 L100,76 L210,38" /><path d="M-10,68 L100,106 L210,68" />
-                    <path d="M-10,98 L100,136 L210,98" /><path d="M-10,128 L100,166 L210,128" /><path d="M-10,158 L100,196 L210,158" /><path d="M-10,188 L100,226 L210,188" />
-                  </g>
-                  <g stroke="#fff" stroke-opacity=".85" stroke-width="2" transform="translate(0 2.6)">
-                    <path d="M-10,8 L100,46 L210,8" /><path d="M-10,38 L100,76 L210,38" /><path d="M-10,68 L100,106 L210,68" />
-                    <path d="M-10,98 L100,136 L210,98" /><path d="M-10,128 L100,166 L210,128" /><path d="M-10,158 L100,196 L210,158" /><path d="M-10,188 L100,226 L210,188" />
-                  </g>
-                </g>
-                <!-- viền vát -->
-                <circle cx="100" cy="100" r="92" fill="none" stroke="#8a5a14" stroke-opacity=".55" stroke-width="1.4" />
-                <circle cx="100" cy="100" r="97" fill="none" stroke="#fff3c4" stroke-opacity=".8" stroke-width="1.2" />
-                <!-- tấm plaque vàng (chỗ khắc tên) -->
-                <rect x="38" y="74" width="124" height="52" rx="26" fill="url(#gPlate)" stroke="#7a4f10" stroke-opacity=".55" stroke-width="1.2" />
-                <rect x="41" y="77" width="118" height="46" rx="23" fill="none" stroke="#fff6cf" stroke-opacity=".7" stroke-width=".9" />
-                <!-- chữ khắc: bóng sáng bên dưới + nét khắc tối bên trên -->
-                <g clip-path="url(#engClip)" font-family="'Dancing Script', cursive" font-weight="700" text-anchor="middle">
-                  <text x="100" y="109.4" font-size="26" fill="#fff6cf" fill-opacity=".85" class="eng-name eng-text"></text>
-                  <text id="engText" x="100" y="108" font-size="26" fill="#4d2f06" fill-opacity=".92" class="eng-name eng-text"></text>
-                </g>
-                <!-- ánh sáng lướt qua nắp -->
-                <g clip-path="url(#lidShape)">
-                  <g class="shine-g"><rect x="-80" y="-20" width="55" height="250" fill="url(#gShine)" transform="skewX(-22)" /></g>
-                </g>
-                <!-- tia laser khắc -->
-                <g id="laser" style="opacity:0">
-                  <rect x="-3" y="-95" width="6" height="95" fill="url(#gBeam)" />
-                  <circle r="16" fill="url(#gLaser)" />
-                  <circle id="laserCore" r="3" fill="#fff" />
-                </g>
-              </svg>
-            </div>
-            <div class="cu-face cu-back"><div class="cu-mirror"><span id="mirrorText"></span></div></div>
-          </div>
-        </div>
-        <i class="rb-star" style="left:6%;top:12%;--d:0s">✦</i>
-        <i class="rb-star" style="left:90%;top:20%;--d:.6s">✦</i>
-        <i class="rb-star" style="left:20%;top:0%;--d:1.1s">✧</i>
-        <i class="rb-star" style="left:78%;top:4%;--d:1.6s">✧</i>
+  <div class="modal js-present" id="ringModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="ringTitle" hidden>
+    <div class="modal-backdrop js-dismiss" id="ringBackdrop"></div>
+    <div class="present js-card" id="ringCard">
+      <button class="close-btn present__close js-close" id="ringClose" type="button" aria-label="Đóng quà">&times;</button>
+      <p class="present__brand">&#10022; <span data-field="brand"></span> Beauté &#10022;</p>
+      <h2 class="present__title js-title" id="ringTitle"></h2>
+      <div class="present__display">
+        <button class="present__bag js-bag" id="bag" type="button" aria-label="Mở túi quà">
+          <img class="present__image" src="img/bag.webp" width="840" height="832" alt="Túi quà YSL thắt nơ vàng">
+        </button>
+        <button class="present__compact js-compact" id="ringbox" type="button" aria-expanded="false" hidden>
+          <span class="present__case">
+            <img class="present__image" src="img/compact.webp" width="840" height="732" alt="Hộp phấn YSL hồng ngọc trai">
+            <svg class="present__engraving" viewBox="0 0 380 331" aria-hidden="true">
+              <path id="rim" d="M80 288 Q190 318 300 288" fill="none"></path>
+              <text class="present__script js-script" text-anchor="middle">
+                <textPath class="js-names" href="#rim" startOffset="50%"></textPath>
+              </text>
+            </svg>
+            <span class="present__glint" aria-hidden="true"></span>
+          </span>
+          <span class="present__mirror">
+            <img class="present__image" src="img/mirror.webp" width="840" height="1379" alt="Gương trong hộp phấn">
+            <span class="present__note js-note"></span>
+          </span>
+        </button>
       </div>
-      </div>
-
-      <p class="ring-hint" id="ringHint">Chạm vào túi quà để mở 🛍️</p>
-      <p class="ring-caption" id="ringCaption"></p>
-      <img class="ring-photo" id="ringPhoto" alt="Món quà" />
+      <p class="present__caption js-caption" id="ringCaption" hidden></p>
+      <button class="present__action js-action" id="ringHint" type="button" aria-live="polite"></button>
+      <img class="present__photo js-photo" id="ringPhoto" alt="Món quà" hidden>
     </div>
   </div>
 

@@ -1,15 +1,25 @@
 /* ---------- Intro gift ---------- */
-$("#gift").addEventListener("click", (e) => {
+const stage = $('.js-stage')
+const musicButton = $('.js-music')
+
+function setBackgroundInert (inert) {
+  stage.inert = inert
+  musicButton.inert = inert
+}
+
+$('.js-gift')?.addEventListener('click', (e) => {
   const gift = e.currentTarget;
   if (gift.classList.contains("open")) return;
   gift.classList.add("open");
-  music.start();
+  if (!musicButton.dataset.touched) music.start()
   const r = gift.getBoundingClientRect();
   burst(r.left + r.width / 2, r.top + r.height * 0.3, 26, "sparkle", 220);
   setTimeout(() => {
     $("#intro").classList.add("hide");
-    $("#stage").classList.add("ready");
-  }, 900);
+    stage.inert = false
+    stage.classList.add('ready')
+    envelope.focus({ preventScroll: true })
+  }, reduceMotion ? 0 : 800)
   setTimeout(() => $("#intro").remove(), 2000);
 });
 
@@ -20,7 +30,6 @@ const paper = $("#paper");
 const body = $("#letterBody");
 let busy = false, hasRead = false, typingTimer = null, skipTyping = false, heartTimer = null;
 
-/* ----- Khóa giờ ----- */
 const badge = $(".env-badge");
 const hintEl = $("#hint");
 let lockTaps = 0, wasOpen = Lock.isOpen();
@@ -31,8 +40,8 @@ function syncLock() {
   badge.textContent = open ? "1" : "🔒";
   if (!busy) {
     hintEl.textContent = open
-      ? (hasRead ? "Chạm để đọc lại thư 💌" : "Chạm vào lá thư để mở 💌")
-      : "Lá thư đang được khóa 🔒 — chờ đến giờ nhé";
+      ? (hasRead ? "Chạm để đọc lại thư" : "Chạm vào phong thư để đọc")
+      : "Chờ đến giờ nhé, em yêu";
   }
   if (open && !wasOpen) celebrateUnlock();
   wasOpen = open;
@@ -44,7 +53,7 @@ function celebrateUnlock() {
   const r = envelope.getBoundingClientRect();
   burst(r.left + r.width / 2, r.top + r.height / 2, 34, "heart", 220);
   burst(r.left + r.width / 2, r.top + r.height / 2, 20, "sparkle", 240);
-  toast("Đến giờ rồi! Lá thư đã mở khóa 💌");
+  toast('Đến giờ rồi! Thư và quà đang chờ em 💌')
   if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
 }
 
@@ -54,7 +63,7 @@ function lockedTap() {
   const r = $(".env-seal").getBoundingClientRect();
   burst(r.left + r.width / 2, r.top + r.height / 2, 7, "sparkle", 60);
   const msg = CONFIG.lockedMessages[lockTaps++ % CONFIG.lockedMessages.length];
-  toast(msg.replace("{time}", CONFIG.unlockLabel));
+  toast(msg.replace('{time}', Lock.label))
   if (navigator.vibrate) navigator.vibrate([40, 30, 40]);
 }
 setInterval(syncLock, 500);
@@ -73,28 +82,39 @@ envelope.addEventListener("click", () => {
 });
 
 function openModal() {
-  modal.hidden = false;
+  setBackgroundInert(true)
+  modal.hidden = false
   document.body.style.overflow = "hidden";
   requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.add("show")));
   paper.scrollTop = 0;
-  if (hasRead) { renderAll(); } else { setTimeout(typeLetter, 700); }
+  if (hasRead || reduceMotion) renderAll()
+  else typingTimer = setTimeout(typeLetter, 700)
   startFloatingHearts();
   setTimeout(() => $("#closeBtn").focus({ preventScroll: true }), 50);
 }
 
-function closeModal() {
-  if (modal.hidden) return;
+function closeModal (event) {
+  const openingGift = event?.currentTarget === $('.js-open-gift')
+  if (modal.hidden || !modal.classList.contains('show')) return
   modal.classList.remove("show");
   stopFloatingHearts();
   skipTyping = true;
   clearTimeout(typingTimer);
   setTimeout(() => {
-    modal.hidden = true;
+    modal.hidden = true
+    if (openingGift) {
+      envelope.classList.remove('open')
+      busy = false
+      hintEl.style.visibility = ''
+      openRing()
+      return
+    }
+    setBackgroundInert(false)
     document.body.style.overflow = "";
     envelope.classList.remove("open");
     setTimeout(() => {
       busy = false;
-      $("#hint").textContent = "Chạm để đọc lại thư 💌";
+      $("#hint").textContent = "Chạm để đọc lại thư";
       $("#hint").style.visibility = "";
       envelope.focus({ preventScroll: true });
     }, 1300);
@@ -175,7 +195,6 @@ function startFloatingHearts() {
 }
 function stopFloatingHearts() { clearInterval(heartTimer); }
 
-/* ---------- Món quà thứ hai ---------- */
-$("#giftBtn").addEventListener("click", () => { closeModal(); setTimeout(openRing, 800); });
+$("#giftBtn").addEventListener("click", closeModal);
 $("#ringReplay").addEventListener("click", openRing);
 syncLock();
